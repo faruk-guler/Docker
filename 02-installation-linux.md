@@ -137,6 +137,20 @@ Varsayılanda konteyner logları sınırsız büyür ve diski doldurabilir. `/et
 
 Sonra `systemctl restart docker`. Ayar yalnızca yeni oluşturulan konteynerlere uygulanır. JSON hatalıysa Docker başlamaz, `journalctl -u docker -n 50` ile bakın.
 
+### Kurulum Sonrası Kritik Güvenlik Ayarı: Root Olmadan Kullanım
+
+Linux'ta `docker` komutları varsayılan olarak sadece `root` (veya `sudo`) yetkisiyle çalışır. Her seferinde `sudo docker...` yazmamak ve güvenliği sağlamak için kendi kullanıcınızı `docker` grubuna eklemelisiniz:
+
+```bash
+# Kendi kullanıcınızı docker grubuna ekleyin
+sudo usermod -aG docker $USER
+
+# Değişikliklerin aktif olması için oturumu kapatıp açın (veya şu komutu girin)
+newgrp docker
+```
+
+---
+
 ### İsteğe bağlı ayarlar (`daemon.json`)
 
 | Ayar | Ne işe yarar | Ne zaman |
