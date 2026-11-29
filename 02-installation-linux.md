@@ -1,7 +1,5 @@
 # Linux Docker Kurulum Rehberi:
 
-Hedef: Debian 13 (Trixie) üzerinde Docker Engine + Swarm. Bu belge, konuşmadaki tüm paketleri "kur" ve "kurma" olarak ayırır ve her birinin ne olduğunu açıklar.
-
 ## Kısa özet
 
 Swarm ve normal konteyner kullanımı için şu beş paket yeterlidir:
