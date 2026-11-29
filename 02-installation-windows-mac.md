@@ -1,7 +1,3 @@
-# Bölüm 2: İleri Seviye Kurulum ve Daemon Konfigürasyonu
-
-Docker'ı bilgisayarınıza veya sunucunuza kurmak genellikle "İleri - İleri - Kur" tarzı basit bir işlemdir. Ancak "Zero to Hero" seviyesinde bir mühendis olarak, işletim sistemlerinin arka planında Docker'ın donanımla nasıl konuştuğunu ve ince ayarlarını (Daemon Configuration) bilmeliyiz.
-
 ## 1. Windows Kurulumu ve WSL 2 Mimarisi
 
 Windows, yapısı gereği Linux tabanlı konteynerleri doğrudan çalıştıramaz. Eskiden bu sorun **Hyper-V** üzerinde tam bir sanal makine kurularak çözülüyordu. Ancak bu yöntem hantal ve yavaştı.
