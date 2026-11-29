@@ -160,6 +160,23 @@ newgrp docker
 | `data-root` | Docker verilerinin saklanacağı dizin. | Başka bir diske taşımak isterseniz. |
 | `default-address-pools` | Docker ağlarının IP aralığı. | Başka bir ağla IP çakışması olursa. |
 
+### Parametrelerin Anlamları
+
+- **`log-driver` ve `log-opts`**: Docker konteyner logları diskte sonsuza kadar büyüyüp diski doldurmasın diye log rotasyonu (Rotation) yapar. Yukarıdaki örnekte: "Her bir log dosyası maksimum 50MB olsun ve en fazla 3 tane eski dosyayı tut, sonrasını sil" diyoruz. (Hayat kurtarır!)
+- **`default-address-pools`**: Yeni Docker network'leri oluşturduğunuzda Docker rastgele IP blokları dağıtır (örn: 172.17.x.x). Eğer bu IP blokları şirket ağınızdaki VPN veya veritabanı IP'leri ile çakışıyorsa, Docker'ın kullanacağı havuzu buradan değiştirmelisiniz.
+- **`insecure-registries`**: HTTPS sertifikası (SSL) olmayan özel depo adreslerinize bağlanmanızı sağlar (Bölüm 15'te değineceğiz).
+- **`registry-mirrors`**: Docker Hub'a bağlanırken hız kazanmak (veya limitlere takılmamak) için Google'ın ayna (mirror) sunucularını kullanmanızı sağlar.
+- **`bip` (Bridge IP):** Ana `docker0` bridge ağının sabit IP bloğunu belirler.
+- **`mtu`**: Ağ paketlerinin maksimum boyutunu ayarlar. Kötü ağ yapılandırmalarında paket düşmelerini engeller.
+- **`storage-driver`**: İmajların diske yazılma biçimidir. Modern sistemlerde (Linux, Windows WSL2 ve macOS VM dahil) standart ve önerilen varsayılan `overlay2`'dir. (`vfs` ise performans ve disk kullanımı açısından son çare/test sürücüsüdür).
+- **`max-concurrent-downloads`**: `docker pull` yaparken aynı anda indirilecek maksimum katman (layer) sayısıdır. Bant genişliğini sınırlandırmak için kullanılır.
+- **`metrics-addr`**: Prometheus gibi monitoring araçlarının Docker'ın iç metriklerini (CPU, RAM vb.) okuması için dışarıya bir port açar.
+- **`experimental`**: Docker'ın henüz test aşamasındaki (yeni çıkan) komut setlerini kullanıma açar.
+
+*Bu JSON dosyasını her güncellediğinizde, değişikliğin algılanması için Docker servisini yeniden başlatmanız (Linux'ta `sudo systemctl restart docker`) gerekir.*
+
+---
+
 ### Kullanıcıyı docker grubuna ekleme (isteğe bağlı)
 
 ```bash
