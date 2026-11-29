@@ -177,14 +177,6 @@ newgrp docker
 
 ---
 
-### Kullanıcıyı docker grubuna ekleme (isteğe bağlı)
-
-```bash
-usermod -aG docker KULLANICI
-```
-
-Docker grubundaki kullanıcı fiilen root'a yakın yetki kazanır. Root ile çalışıyorsanız gerekmez.
-
 ## Dikkat edilecekler
 
 - **Makinenin adı `rke2`.** RKE2 (Kubernetes) kuruluysa kendi containerd'sini getirir ve Docker'a ihtiyaç duymaz. Aynı makinede Docker çalıştırmak ağ ve containerd tarafında çakışma çıkarabilir. Docker için ayrı makine tercih edilir. Aynı işi Swarm ve Kubernetes ayrı ayrı yaptığı için ikisine birden ihtiyacınız olmayabilir.
