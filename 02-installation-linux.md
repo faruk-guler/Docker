@@ -1,7 +1,5 @@
 # Linux Docker Kurulum Rehberi:
 
-## Kısa özet
-
 Swarm ve normal konteyner kullanımı için şu beş paket yeterlidir:
 
 ```bash
